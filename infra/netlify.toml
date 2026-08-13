@@ -4,8 +4,8 @@
 # is ever missing from the publish directory.
 
 [build]
-  publish = "dist"
-  command = "npm run build"
+  publish = "frontend/dist"
+  command = "npm --prefix frontend run build"
 
 # SPA fallback for client-side routing (React Router).
 # Any unmatched URL is served index.html with a 200 so the app can

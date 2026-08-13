@@ -37,7 +37,7 @@ for pattern in "${BANNED[@]}"; do
        --exclude='*.csv' --exclude='*.lock' --exclude='bun.lockb' \
        --exclude='check-banned-strings.sh' \
        --exclude='banned-strings.test.ts' \
-       -- "$pattern" src/ public/ index.html 2>/dev/null); then
+       -- "$pattern" frontend/src/ frontend/public/ frontend/index.html 2>/dev/null); then
     echo "❌ Banned string found: \"$pattern\""
     echo "$matches"
     echo ""
@@ -52,7 +52,7 @@ for pattern in "${VOTING_BANNED[@]}"; do
        --exclude='*.csv' --exclude='*.lock' --exclude='bun.lockb' \
        --exclude='check-banned-strings.sh' --exclude='featureFlags.ts' \
        --exclude='banned-strings.test.ts' \
-       -- "$pattern" src/ public/ index.html 2>/dev/null); then
+       -- "$pattern" frontend/src/ frontend/public/ frontend/index.html 2>/dev/null); then
     hits=$(echo "$matches" | wc -l | tr -d ' ')
     echo "⚠️  Voting-sunset copy still present: \"$pattern\" ($hits occurrences) — Stage 2 sweep pending"
     WARN_COUNT=$((WARN_COUNT + hits))
@@ -66,7 +66,7 @@ for pattern in "${TERMINOLOGY_WARN[@]}"; do
        --exclude='check-banned-strings.sh' \
        --exclude='recognitionArchitecture.ts' \
        --exclude='banned-strings.test.ts' \
-       -- "$pattern" src/ public/ index.html 2>/dev/null); then
+       -- "$pattern" frontend/src/ frontend/public/ frontend/index.html 2>/dev/null); then
     echo "❌ Terminology drift (strict): \"$pattern\" — use 'subcategory' or 'tier'."
     echo "$matches"
     FAIL=1

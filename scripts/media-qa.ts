@@ -28,7 +28,7 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { NGO_NOMINEES, type NGONominee } from "../src/data/ngoEducationAfrica";
+import { NGO_NOMINEES, type NGONominee } from "../frontend/src/data/ngoEducationAfrica";
 
 // ────────────────────────────────────────────────────────────────────────────
 // Types

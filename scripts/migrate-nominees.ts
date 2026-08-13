@@ -16,13 +16,13 @@
  *   bunx tsx scripts/migrate-nominees.ts
  */
 import { writeFileSync, mkdirSync } from "fs";
-import { ICON_NOMINEES } from "../src/data/iconAward";
+import { ICON_NOMINEES } from "../frontend/src/data/iconAward";
 import {
   MUSIC_MIGRATED,
   SPORTS_MIGRATED,
   SOCIAL_MIGRATED,
-} from "../src/data/goldSpecialRecognitionMigrated";
-import master from "../src/data/nominees-master.json" assert { type: "json" };
+} from "../frontend/src/data/goldSpecialRecognitionMigrated";
+import master from "../frontend/src/data/nominees-master.json" assert { type: "json" };
 
 const OUT_DIR = "/mnt/documents";
 mkdirSync(OUT_DIR, { recursive: true });

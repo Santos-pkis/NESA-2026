@@ -16,7 +16,7 @@ import {
   MIN_MAPPING_CONFIDENCE,
   subcategoryFamilyName,
   subcategoryFamilySlug,
-} from "../src/config/directory/catalogueTaxonomy";
+} from "../frontend/src/config/directory/catalogueTaxonomy";
 
 const SUPABASE_URL = "https://sjghitoydzpirpqjules.supabase.co";
 const ANON =
