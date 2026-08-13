@@ -12,7 +12,7 @@
 
 import { readFileSync, writeFileSync } from "fs";
 import { resolve } from "path";
-import { ALL_CATEGORIES, GROUP_META } from "../src/config/awardCategories/index.ts";
+import { ALL_CATEGORIES, GROUP_META } from "../frontend/src/config/awardCategories/index.ts";
 
 const BASE_URL = "https://nesaafrica.lovable.app";
 const APP_TSX = resolve("src/App.tsx");

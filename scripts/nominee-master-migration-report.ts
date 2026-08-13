@@ -13,9 +13,9 @@
  * No record is ever deleted, merged away or overwritten by this script.
  */
 import { writeFileSync, mkdirSync } from "fs";
-import { NOMINEES_2025 } from "../src/data/nominees-2025";
-import { CATEGORY_MAP, CATALOGUE_TIERS, MIN_MAPPING_CONFIDENCE } from "../src/config/directory/catalogueTaxonomy";
-import { resolveMasterCategorySlug } from "../src/lib/directory/masterCategoryRules";
+import { NOMINEES_2025 } from "../frontend/src/data/nominees-2025";
+import { CATEGORY_MAP, CATALOGUE_TIERS, MIN_MAPPING_CONFIDENCE } from "../frontend/src/config/directory/catalogueTaxonomy";
+import { resolveMasterCategorySlug } from "../frontend/src/lib/directory/masterCategoryRules";
 import {
   enrichNomineeGeography,
   identityKey,
@@ -24,7 +24,7 @@ import {
   standardiseCountry,
   APPROVED_REGIONS,
   CLASSIFICATIONS,
-} from "../src/lib/directory/nomineeEnrichment";
+} from "../frontend/src/lib/directory/nomineeEnrichment";
 
 const inc = (m: Record<string, number>, k: string) => (m[k] = (m[k] ?? 0) + 1);
 const table = (title: string, m: Record<string, number>, limit?: number) => {

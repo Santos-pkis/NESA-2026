@@ -2,8 +2,8 @@
 // Fails if the 4-tier / 18-category / 96-subcategory contract is broken.
 // Run via `bunx tsx scripts/validateRecognition2026.ts` or from a prebuild step.
 
-import { TIERS } from "../src/config/recognition2026/tiers";
-import { CATEGORIES, getCategoriesForTier } from "../src/config/recognition2026/categories";
+import { TIERS } from "../frontend/src/config/recognition2026/tiers";
+import { CATEGORIES, getCategoriesForTier } from "../frontend/src/config/recognition2026/categories";
 
 type Result = { pass: boolean; msg: string };
 const results: Result[] = [];

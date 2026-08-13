@@ -1,73 +1,27 @@
-# Welcome to your Lovable project
+# NESA-AFRICA 2027 FOUNDATION
 
-## Project info
+The shared delivery repository for the NESA-Africa platform frontend, backend, Supabase database, data-engineering work, integration, testing, staging, and production releases.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Structure
 
-## How can I edit this code?
+- `frontend/` — Lovable React/Vite application and its tests.
+- `backend/` — Express/TypeScript API service.
+- `database/supabase/` — current Supabase configuration, functions, migrations, and seed material.
+- `data-engineering/migration/` — legacy-export evidence, data migration scripts, mappings, and reports.
+- `infra/` — deployment configuration; configure providers to use these files and the paths below.
+- `docs/` — operational, technical, and contributor documentation.
+- `scripts/` — repository-level validation and content-generation utilities retained at their existing paths.
 
-There are several ways of editing your application.
+## Get started
 
-**Use Lovable**
+1. Clone the repository and create a clearly named feature branch from the approved workstream branch.
+2. Frontend: `npm --prefix frontend ci`, then `npm --prefix frontend run dev`.
+3. Backend: `npm --prefix backend install`, then `npm --prefix backend run dev` after configuring its environment.
+4. Database: review `database/supabase/` and follow the backup and rollback requirements before running any migration.
+5. Read [the onboarding guide](docs/ONBOARDING.md) and [branch strategy](docs/BRANCH_STRATEGY.md) before opening a pull request.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Delivery flow
 
-Changes made via Lovable will be committed automatically to this repo.
+Feature branch → approved workstream branch → `integration/nesa-africa-2027-foundation` → `staging` → `main`.
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+No direct pushes to protected branches. See [CONTRIBUTING.md](CONTRIBUTING.md).

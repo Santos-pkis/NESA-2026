@@ -18,19 +18,22 @@ jobs:
 
       - name: Install dependencies
         run: bun install
+        working-directory: frontend
 
       - name: Install Playwright browsers
         run: bun playwright install chromium
+        working-directory: frontend
 
       - name: Build & run E2E tests
         run: bun run test:e2e
+        working-directory: frontend
 
       - name: Upload Playwright artifacts (screenshots + traces)
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: playwright-artifacts
-          path: test-results/
+          path: frontend/test-results/
           retention-days: 7
 
       - name: Upload snapshot diffs
@@ -38,7 +41,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: snapshot-diffs
-          path: tests/e2e/**/*.spec.ts-snapshots/
+          path: frontend/tests/e2e/**/*.spec.ts-snapshots/
           retention-days: 7
 
       # Dedicated bundle for the navbar visual regression spec. Playwright
@@ -53,6 +56,7 @@ jobs:
           # Reuse the already-built preview if still running; otherwise the
           # config's webServer will rebuild.
           PLAYWRIGHT_BASE_URL: http://localhost:4173
+        working-directory: frontend
         run: |
           # Start preview in background if the previous server isn't up.
           (curl -sf http://localhost:4173 > /dev/null) || (bun run preview -- --port 4173 --strictPort &)
@@ -61,6 +65,7 @@ jobs:
 
       - name: Collect navbar-visual diff bundle
         if: failure()
+        working-directory: frontend
         run: |
           set -e
           mkdir -p navbar-visual-artifacts/diffs navbar-visual-artifacts/baselines navbar-visual-artifacts/captures
@@ -84,6 +89,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: navbar-visual-diffs
-          path: navbar-visual-artifacts/
+          path: frontend/navbar-visual-artifacts/
           retention-days: 14
           if-no-files-found: ignore

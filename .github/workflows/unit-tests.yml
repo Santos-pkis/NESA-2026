@@ -17,9 +17,11 @@ jobs:
 
       - name: Install dependencies
         run: bun install
+        working-directory: frontend
 
       - name: Run unit tests
         run: bun run test
+        working-directory: frontend
 
   unit-tests-nominate-lang:
     name: Nominate Language Tests
@@ -33,6 +35,8 @@ jobs:
 
       - name: Install dependencies
         run: bun install
+        working-directory: frontend
 
       - name: Run /nominate language persistence tests
         run: bunx vitest run src/pages/__tests__/NominateFlow.lang.test.tsx
+        working-directory: frontend
